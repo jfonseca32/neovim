@@ -1050,7 +1050,20 @@ do
 	-- NOTE: You can also specify plugin using a version range for its git tag.
 	--  See `:help vim.version.range()` for more info
 	vim.pack.add({ { src = gh("L3MON4D3/LuaSnip"), version = vim.version.range("2.*") } })
-	require("luasnip").setup({})
+	local luasnip = require("luasnip")
+	luasnip.setup({})
+	luasnip.add_snippets("htmldjango", {
+		luasnip.snippet("dtag", {
+			luasnip.text_node("{% "),
+			luasnip.insert_node(1),
+			luasnip.text_node(" %}"),
+		}),
+		luasnip.snippet("dvar", {
+			luasnip.text_node("{{ "),
+			luasnip.insert_node(1),
+			luasnip.text_node(" }}"),
+		}),
+	})
 
 	-- `friendly-snippets` contains a variety of premade snippets.
 	--    See the README about individual language/framework/plugin snippets:
@@ -1193,6 +1206,16 @@ do
 	})
 end
 
+-- Automatically close brackets, quotes, and markup tags during insertion.
+vim.pack.add({
+	gh("windwp/nvim-autopairs"),
+	gh("windwp/nvim-ts-autotag"),
+})
+require("nvim-autopairs").setup({})
+require("nvim-ts-autotag").setup({
+	aliases = { htmldjango = "html" },
+})
+
 -- ============================================================
 -- SECTION 10: OPTIONAL EXAMPLES / NEXT STEPS
 -- kickstart.plugins.* examples
@@ -1210,7 +1233,6 @@ do
 	-- require 'kickstart.plugins.debug'
 	-- require 'kickstart.plugins.indent_line'
 	-- require 'kickstart.plugins.lint'
-	-- require 'kickstart.plugins.autopairs'
 	-- require 'kickstart.plugins.neo-tree'
 	-- require 'kickstart.plugins.gitsigns' -- adds gitsigns recommended keymaps
 
