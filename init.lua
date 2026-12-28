@@ -1005,6 +1005,8 @@ do
 			local enabled_filetypes = {
 				lua = true,
 				python = true,
+				html = true,
+				htmldjango = true,
 				c = true,
 				cpp = true,
 				java = true,
@@ -1020,7 +1022,18 @@ do
 			lsp_format = "fallback", -- Use external formatters if configured below, otherwise use LSP formatting. Set to `false` to disable LSP formatting entirely.
 		},
 		-- You can also specify external formatters in here.
+		formatters = {
+			djlint = {
+				command = require("conform.util").find_executable(
+					{ ".venv/bin/djlint", ".venv/Scripts/djlint.exe" },
+					"djlint"
+				),
+				prepend_args = { "--profile=django", "--stdin-filename", "$FILENAME" },
+			},
+		},
 		formatters_by_ft = {
+			html = { "prettier" },
+			htmldjango = { "djlint" },
 			rust = { "rustfmt" },
 
 			-- Conform can also run multiple formatters sequentially
